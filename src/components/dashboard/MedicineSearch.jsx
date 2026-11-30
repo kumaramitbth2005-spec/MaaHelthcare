@@ -499,7 +499,7 @@ export default function MedicineSearch() {
                     letterSpacing: '1px',
                     textTransform: 'uppercase'
                   }}>
-                    PulseMed Safety Directory
+                    HelthMediaCare Safety Directory
                   </span>
 
                   <span style={{
@@ -844,7 +844,7 @@ export default function MedicineSearch() {
               <div style={{ marginTop: '1.2rem', paddingTop: '0.8rem', borderTop: '1px solid #f3e8ff', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <span style={{ fontSize: '0.95rem' }}>👨‍⚕️</span>
                 <span style={{ fontSize: '0.76rem', color: '#94a3b8', fontStyle: 'italic' }}>
-                  PulseMed AI provides educational health recommendations. Always consult a certified medical practitioner for prescription treatments.
+                  HelthMediaCare AI provides educational health recommendations. Always consult a certified medical practitioner for prescription treatments.
                 </span>
               </div>
             </div>
@@ -1265,7 +1265,7 @@ export default function MedicineSearch() {
             Official Medical & Clinical Information Disclaimer
           </strong>
           <p style={{ margin: 0, color: '#fef3c7', fontSize: '0.78rem', lineHeight: 1.5 }}>
-            MediSafe medicine details and dosages are sourced from OpenFDA, standard pharmacopeia, and clinical safety algorithms for informational and educational use only. Always consult a licensed medical practitioner or pharmacist before starting, altering, or discontinuing any prescribed medications.
+            HelthMediaCare medicine details and dosages are sourced from OpenFDA, standard pharmacopeia, and clinical safety algorithms for informational and educational use only. Always consult a licensed medical practitioner or pharmacist before starting, altering, or discontinuing any prescribed medications.
           </p>
         </div>
       </div>

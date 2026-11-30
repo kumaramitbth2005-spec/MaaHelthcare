@@ -332,7 +332,7 @@ export default function CurrentMedicines() {
       <div style={{ marginTop: '1.4rem', padding: '0.8rem 1rem', background: 'rgba(245, 158, 11, 0.08)', borderRadius: '12px', border: '1px solid rgba(245, 158, 11, 0.25)', display: 'flex', alignItems: 'flex-start', gap: '0.6rem' }}>
         <span style={{ fontSize: '1rem', flexShrink: 0, marginTop: '0.1rem' }}>⚠️</span>
         <p style={{ margin: 0, fontSize: '0.78rem', color: '#fcd34d', lineHeight: 1.45 }}>
-          <strong>Clinical Medical Disclaimer:</strong> MediSafe medication logs and automated interaction analyses provide educational assistance. Always adhere to your doctor&apos;s physical prescription before taking or altering any medicine doses.
+          <strong>Clinical Medical Disclaimer:</strong> HelthMediaCare medication logs and automated interaction analyses provide educational assistance. Always adhere to your doctor&apos;s physical prescription before taking or altering any medicine doses.
         </p>
       </div>
 

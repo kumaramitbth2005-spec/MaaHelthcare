@@ -42,14 +42,14 @@ export default function AppSettings() {
 
   const handleExportData = () => {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
-      appName: 'MediSafe',
+      appName: 'HelthMediaCare',
       exportDate: new Date().toISOString(),
       themeMode,
       settings
     }, null, 2))
     const downloadAnchor = document.createElement('a')
     downloadAnchor.setAttribute("href", dataStr)
-    downloadAnchor.setAttribute("download", "MediSafe_Settings_Export.json")
+    downloadAnchor.setAttribute("download", "HelthMediaCare_Settings_Export.json")
     document.body.appendChild(downloadAnchor)
     downloadAnchor.click()
     downloadAnchor.remove()

@@ -20,9 +20,12 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(USER_KEY)
   }, [])
 
-  // On mount, validate stored token against /api/auth/me
+  // On mount, validate stored token against /api/auth/me (skip for guest/local fallback tokens)
   useEffect(() => {
     if (!token) return
+    if (token.startsWith('guest_') || token.includes('guest') || token.startsWith('token_')) {
+      return
+    }
 
     let isMounted = true
 

@@ -1,589 +1,1330 @@
-/* ─── MediSafe Reference-Inspired Left Content / Right 3D System ─── */
+/* ═══════════════════════════════════════════════════════════════
+   HelthMediaCare — Futuristic AI Healthcare Landing Page Styles
+   Dark Navy / Black + Electric Blue / Cyan / Purple + Glassmorphism
+═══════════════════════════════════════════════════════════════ */
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
 
-html, body {
-  margin: 0;
-  padding: 0;
-  background-color: #030712;
-  color: #f8fafc;
+:root {
+  --hm-bg: #030712;
+  --hm-bg-elevated: rgba(11, 18, 36, 0.72);
+  --hm-border: rgba(148, 163, 184, 0.14);
+  --hm-border-glow: rgba(56, 189, 248, 0.45);
+  --hm-text: #f8fafc;
+  --hm-text-muted: #94a3b8;
+  --hm-cyan: #06b6d4;
+  --hm-blue: #3b82f6;
+  --hm-purple: #8b5cf6;
+}
+
+.hm-landing {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--hm-bg);
+  color: var(--hm-text);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
-.medisafe-landing {
-  position: relative;
-  width: 100vw;
-  min-height: 100vh;
-  background: #030712;
-  box-sizing: border-box;
-  transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Reference Dual-Tone Gradients (Cyan/Blue Left Text + Crimson/Magenta Right 3D Organ) */
-.medisafe-landing.theme-hero {
-  background: radial-gradient(circle at 82% 45%, rgba(244, 63, 94, 0.42) 0%, transparent 50%),
-              radial-gradient(circle at 18% 30%, rgba(6, 182, 212, 0.35) 0%, transparent 55%),
-              linear-gradient(105deg, #0b1329 0%, #1e1b4b 55%, #380415 100%);
-}
-
-.medisafe-landing.theme-lungs {
-  background: radial-gradient(circle at 82% 45%, rgba(16, 185, 129, 0.42) 0%, transparent 50%),
-              radial-gradient(circle at 18% 30%, rgba(2, 132, 199, 0.35) 0%, transparent 55%),
-              linear-gradient(105deg, #034e7b 0%, #01221b 55%, #022c22 100%);
-}
-
-.medisafe-landing.theme-kidneys {
-  background: radial-gradient(circle at 82% 45%, rgba(245, 158, 11, 0.42) 0%, transparent 50%),
-              radial-gradient(circle at 18% 30%, rgba(139, 92, 246, 0.35) 0%, transparent 55%),
-              linear-gradient(105deg, #311b92 0%, #331302 55%, #451a03 100%);
-}
-
-.medisafe-landing.theme-human {
-  background: radial-gradient(circle at 82% 45%, rgba(217, 70, 239, 0.42) 0%, transparent 50%),
-              radial-gradient(circle at 18% 30%, rgba(99, 102, 241, 0.4) 0%, transparent 55%),
-              linear-gradient(105deg, #1e1b4b 0%, #2a0547 55%, #3b0764 100%);
-}
-
-/* ─── Floating Glassmorphism Navbar ───────────────────────────── */
-.medisafe-navbar {
+/* ── Top Scroll Progress Indicator ──────────────────────────── */
+.hm-scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 72px;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  z-index: 9999;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4, #8b5cf6);
+  transform-origin: 0%;
+  z-index: 1000;
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.85);
+}
+
+/* ── Full-Viewport 3D Three.js Background ───────────────────── */
+.hm-3d-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Ambient Neural Background Mesh & Parallax Glows ────────── */
+.hm-bg-ambience {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hm-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+}
+
+.hm-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.28;
+  will-change: transform;
+}
+.hm-orb-blue {
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, #3b82f6, transparent 70%);
+  top: -160px;
+  left: -140px;
+}
+.hm-orb-cyan {
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, #06b6d4, transparent 70%);
+  top: 22%;
+  right: -140px;
+}
+.hm-orb-purple {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, #8b5cf6, transparent 70%);
+  bottom: -140px;
+  left: 30%;
+}
+
+/* ── Sticky Glass Navbar ────────────────────────────────────── */
+.hm-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  padding: 1rem 1.5rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hm-navbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4rem;
-  border: none;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 1.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(6, 11, 25, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
 }
 
-.medisafe-navbar.scrolled {
-  background: rgba(15, 23, 42, 0.9);
-  height: 62px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+.hm-navbar.scrolled {
+  padding: 0.65rem 1.5rem;
 }
 
-.medisafe-logo {
+.hm-navbar.scrolled .hm-navbar-inner {
+  background: rgba(6, 11, 25, 0.85);
+  border-color: rgba(56, 189, 248, 0.25);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(6, 182, 212, 0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.hm-brand {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
   cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
 }
 
-.medisafe-logo-icon {
+.hm-brand-icon {
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
-  border-radius: 12px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #8b5cf6 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.45);
 }
 
-.medisafe-brand-name {
-  font-size: 1.35rem;
+.hm-brand-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #ffffff 0%, #38bdf8 55%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hm-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.hm-nav-link {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.35rem 0.2rem;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.hm-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+  transition: width 0.25s ease;
+}
+
+.hm-nav-link:hover {
+  color: #ffffff;
+}
+.hm-nav-link:hover::after {
+  width: 100%;
+}
+
+.hm-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hm-btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  padding: 0.55rem 1.1rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hm-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.hm-btn-primary-sm {
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 55%, #8b5cf6 100%);
+  border: none;
+  color: #ffffff;
+  padding: 0.58rem 1.25rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hm-btn-primary-sm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 26px rgba(6, 182, 212, 0.58);
+}
+
+.hm-mobile-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hm-mobile-menu {
+  max-width: 1240px;
+  margin: 0.6rem auto 0;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(8, 13, 28, 0.96);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  backdrop-filter: blur(22px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Shared Section Layout ──────────────────────────────────── */
+.hm-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.hm-section {
+  position: relative;
+  z-index: 2;
+  padding: 6.5rem 0;
+}
+
+.hm-section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 4rem;
+}
+
+.hm-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  color: #38bdf8;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+.hm-section-title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  color: #ffffff;
+}
+
+.hm-gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hm-section-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--hm-text-muted);
+  margin: 0;
+}
+
+/* ── Hero Section ───────────────────────────────────────────── */
+.hm-hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 7.5rem 0 4.5rem;
+}
+
+.hm-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hm-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 24px rgba(6, 182, 212, 0.18);
+}
+
+.hm-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+  animation: hm-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hm-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+
+.hm-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.1rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin: 0 0 1.4rem;
+  color: #ffffff;
+}
+
+.hm-hero-desc {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  max-width: 560px;
+  margin: 0 0 2.1rem;
+}
+
+.hm-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+}
+
+.hm-btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.85rem;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 55%, #8b5cf6 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 34px rgba(6, 182, 212, 0.42);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.hm-btn-hero-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(6, 182, 212, 0.6);
+}
+
+.hm-btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.65rem;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.65);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.22s ease;
+}
+.hm-btn-hero-secondary:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(30, 41, 59, 0.78);
+  transform: translateY(-2px);
+}
+
+.hm-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.hm-stat-val {
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
   background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.medisafe-nav-menu {
+.hm-stat-label {
+  font-size: 0.82rem;
+  color: var(--hm-text-muted);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+/* ── Hero Visual (3D Neural Brain + Orbiting Medical Icons) ─── */
+.hm-hero-visual {
+  position: relative;
+  height: 520px;
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  justify-content: center;
 }
 
-.medisafe-nav-item {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #cbd5e1;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.medisafe-nav-item:hover {
-  color: #38bdf8;
-}
-
-.medisafe-nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.btn-nav-login {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  border: none;
-  padding: 0.55rem 1.2rem;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-nav-login:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-}
-
-.btn-nav-start {
-  background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
-  color: #ffffff;
-  border: none;
-  padding: 0.58rem 1.35rem;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
-  transition: all 0.2s ease;
-}
-
-.btn-nav-start:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
-}
-
-/* ─── Scroll Overlay Sections (Text LEFT Column, 3D RIGHT Column) ─── */
-.medisafe-scroll-wrapper {
+.hm-heart-3d-canvas {
+  width: 100%;
+  height: 100%;
   position: relative;
   z-index: 2;
+}
+
+.hm-heart-fallback {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.2), transparent 72%);
+  box-shadow: 0 0 80px rgba(56, 189, 248, 0.35);
+}
+
+/* ── Neon ECG Heartbeat Waveform ────────────────────────────── */
+.hm-ecg-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.2rem;
+  height: 64px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.72;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%);
+}
+
+.hm-ecg-svg {
   width: 100%;
+  height: 100%;
 }
 
-.medisafe-section {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 100px 52vw 60px 5vw; /* Left Column Width ~48% */
-  box-sizing: border-box;
-  position: relative;
-  text-align: left;
+.hm-ecg-path {
+  fill: none;
+  stroke: url(#hmEcgGrad);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 280 900;
+  animation: hm-ecg-travel 3.2s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.85));
 }
 
-/* Left Content Column Constraints */
-.hero-content-col {
-  max-width: clamp(480px, 46vw, 640px);
-  z-index: 5;
-  width: 100%;
+@keyframes hm-ecg-travel {
+  0% { stroke-dashoffset: 1180; }
+  100% { stroke-dashoffset: 0; }
 }
 
-/* ── SECTION 1: HERO (REFERENCE IMAGE STYLE PILL BADGE & CTAS) ── */
-.hero-rating-badge {
+/* ── 8 Floating Futuristic Medical Instruments ──────────────── */
+.hm-instrument {
+  position: absolute;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  border-radius: 30px;
-  padding: 0.5rem 1.25rem;
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 1.8rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-}
-
-.hero-star-icon {
-  width: 22px;
-  height: 22px;
-  background: #10b981;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
+  gap: 0.5rem;
+  padding: 0.5rem 0.82rem;
+  border-radius: 13px;
+  background: rgba(8, 15, 34, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(59, 130, 246, 0.16);
   font-size: 0.75rem;
-  font-weight: 900;
+  font-weight: 700;
+  color: #e2e8f0;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
-.hero-main-heading {
-  font-size: clamp(3.2rem, 6.2vw, 4.8rem);
-  font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -1.8px;
-  margin: 0 0 1.2rem 0;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-tagline {
-  font-size: clamp(1.1rem, 2.1vw, 1.45rem);
-  font-weight: 600;
-  color: #f1f5f9;
-  margin: 0 0 1.2rem 0;
-  line-height: 1.55;
-  font-style: italic;
-}
-
-.hero-support-text {
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: #38bdf8;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 2.2rem;
-}
-
-.hero-btn-row {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-}
-
-/* Reference Image Pill Button (Gradient with Arrow Circle) */
-.btn-medisafe-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
-  color: #ffffff;
-  border: none;
-  padding: 0.85rem 1.2rem 0.85rem 2rem;
-  border-radius: 40px;
-  font-size: 1.02rem;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.45);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  transition: all 0.25s ease;
-}
-
-.btn-medisafe-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 40px rgba(16, 185, 129, 0.65);
-}
-
-.btn-arrow-circle {
-  width: 36px;
-  height: 36px;
-  background: #ffffff;
-  border-radius: 50%;
+.hm-inst-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0284c7;
-  font-weight: 900;
-}
-
-/* Reference Image White Secondary Pill Button */
-.btn-medisafe-secondary {
-  background: #ffffff;
-  color: #0f172a;
-  border: none;
-  padding: 0.85rem 1.2rem 0.85rem 2rem;
-  border-radius: 40px;
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  transition: all 0.25s ease;
-}
-
-.btn-medisafe-secondary:hover {
-  transform: translateY(-2px);
-  background: #f8fafc;
-}
-
-.btn-arrow-circle-sec {
-  width: 36px;
-  height: 36px;
-  background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  font-weight: 900;
-}
-
-.scroll-explore-indicator {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #94a3b8;
-  letter-spacing: 2px;
-  animation: bounce 2s infinite;
-  display: inline-block;
-}
-
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(8px); }
-  60% { transform: translateY(4px); }
-}
-
-/* ── BORDERLESS ANATOMICAL & WORKFLOW CARDS ─────────────────── */
-.anatomical-quote-box {
-  background: rgba(15, 23, 42, 0.62);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border: none;
-  border-radius: 28px;
-  padding: 2.6rem 3rem;
-  max-width: clamp(480px, 46vw, 640px);
-  width: 100%;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-  text-align: left;
-}
-
-.step-indicator-pill {
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: #38bdf8;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  background: rgba(56, 189, 248, 0.15);
-  padding: 0.35rem 0.85rem;
-  border-radius: 20px;
-  display: inline-block;
-  margin-bottom: 0.85rem;
-}
-
-.anatomical-heading {
-  font-size: clamp(1.9rem, 3.8vw, 2.8rem);
-  font-weight: 900;
-  color: #ffffff;
-  margin: 0 0 1rem 0;
-  letter-spacing: -0.6px;
-  line-height: 1.15;
-}
-
-.anatomical-subtext {
-  font-size: 1.08rem;
-  color: #cbd5e1;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* ── FLOATING GLASS FEATURE CARDS ────────────────────────────── */
-.reference-feature-pills-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-  margin-top: 2rem;
-}
-
-.reference-feature-pill-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  border-radius: 22px;
-  padding: 1.1rem 1.4rem;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-  min-width: 180px;
-  flex: 1;
-  transition: transform 0.25s ease;
-}
-
-.reference-feature-pill-card:hover {
-  transform: translateY(-3px);
-}
-
-.reference-feature-icon-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  color: #ffffff;
   flex-shrink: 0;
 }
 
-.reference-feature-info {
+.hm-inst-1 { top: 4%; left: 4%; }
+.hm-inst-2 { top: 4%; right: 4%; }
+.hm-inst-3 { top: 28%; left: -2%; }
+.hm-inst-4 { top: 28%; right: -2%; }
+.hm-inst-5 { bottom: 26%; left: -2%; }
+.hm-inst-6 { bottom: 26%; right: -2%; }
+.hm-inst-7 { bottom: 5%; left: 6%; }
+.hm-inst-8 { bottom: 5%; right: 6%; }
+
+/* ── Holographic Medical Scanner (How It Works) ─────────────── */
+.hm-holo-scan-panel {
+  margin-top: 3.5rem;
+  padding: 2.25rem;
+  border-radius: 24px;
+  background: rgba(8, 15, 34, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  backdrop-filter: blur(18px);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 2.5rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 36px rgba(6, 182, 212, 0.1);
+}
+
+.hm-scan-doc-wrap {
+  position: relative;
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  overflow: hidden;
+  box-shadow: 0 0 32px rgba(6, 182, 212, 0.18);
+}
+
+.hm-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, transparent);
+  box-shadow: 0 0 18px 4px rgba(34, 211, 238, 0.65);
+  animation: hm-scan-sweep 2.8s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes hm-scan-sweep {
+  0%, 100% { top: 8%; opacity: 0.9; }
+  50% { top: 88%; opacity: 1; }
+}
+
+.hm-scan-doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hm-scan-line {
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.16);
+  margin-bottom: 0.65rem;
+}
+
+.hm-scan-nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.hm-scan-node {
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-ecg-path,
+  .hm-scan-beam,
+  .hm-pulse-dot {
+    animation: none !important;
+  }
+}
+
+.hm-brain-glow-ring {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.24) 0%, rgba(139, 92, 246, 0.14) 45%, transparent 72%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.neural-brain-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  opacity: 0.72;
+}
+
+.neural-brain-fallback {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.35), rgba(139, 92, 246, 0.18), transparent 72%);
+  box-shadow: 0 0 80px rgba(6, 182, 212, 0.35);
+}
+
+.hm-float-icon {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(10, 17, 36, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  pointer-events: none;
+}
+
+.hm-float-icon-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hm-float-1 { top: 8%; left: 2%; }
+.hm-float-2 { top: 14%; right: 0%; }
+.hm-float-3 { bottom: 16%; left: 0%; }
+.hm-float-4 { bottom: 10%; right: 4%; }
+
+/* ── Features Grid ──────────────────────────────────────────── */
+.hm-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.hm-feature-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: 22px;
+  background: var(--hm-bg-elevated);
+  border: 1px solid var(--hm-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   display: flex;
   flex-direction: column;
-}
-
-.reference-feature-title {
-  font-size: 0.94rem;
-  font-weight: 900;
-  color: #0f172a;
-}
-
-.reference-feature-desc {
-  font-size: 0.72rem;
-  color: #64748b;
-  font-weight: 700;
-}
-
-/* ── SECTION 5: CAPABILITIES ────────────────────────────────── */
-.capabilities-header {
-  max-width: clamp(480px, 46vw, 640px);
-  width: 100%;
-  margin-bottom: 2.5rem;
   text-align: left;
+  overflow: hidden;
 }
 
-.capabilities-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.4rem;
-  max-width: clamp(500px, 48vw, 700px);
-  width: 100%;
+.hm-feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(6, 182, 212, 0.5), rgba(139, 92, 246, 0.5));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
-.capability-card {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(24px);
-  border: none;
-  border-radius: 24px;
-  padding: 1.8rem;
-  text-align: left;
-  transition: all 0.3s ease;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+.hm-feature-card:hover {
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 32px rgba(6, 182, 212, 0.14);
+}
+.hm-feature-card:hover::before {
+  opacity: 1;
 }
 
-.capability-card:hover {
-  transform: translateY(-4px);
-  background: rgba(15, 23, 42, 0.85);
-  box-shadow: 0 18px 45px rgba(56, 189, 248, 0.3);
+.hm-feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.capability-icon {
-  font-size: 2.2rem;
-  margin-bottom: 0.9rem;
-  display: block;
-}
-
-.capability-title {
-  font-size: 1.15rem;
+.hm-feature-title {
+  font-size: 1.2rem;
   font-weight: 800;
   color: #ffffff;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.65rem;
 }
 
-.capability-desc {
+.hm-feature-desc {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--hm-text-muted);
+  margin: 0 0 1.35rem;
+  flex: 1;
+}
+
+.hm-feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+/* ── How It Works (Horizontal Desktop / Vertical Mobile) ────── */
+.hm-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.hm-timeline-line {
+  position: absolute;
+  top: 34px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4, #8b5cf6);
+  opacity: 0.38;
+  z-index: 0;
+}
+
+.hm-step-card {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem 1.5rem;
+  border-radius: 20px;
+  background: var(--hm-bg-elevated);
+  border: 1px solid var(--hm-border);
+  backdrop-filter: blur(16px);
+  text-align: center;
+}
+
+.hm-step-num {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 55%, #8b5cf6 100%);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(6, 182, 212, 0.45);
+}
+
+.hm-step-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.55rem;
+}
+
+.hm-step-desc {
   font-size: 0.9rem;
-  color: #cbd5e1;
-  line-height: 1.55;
+  line-height: 1.58;
+  color: var(--hm-text-muted);
   margin: 0;
 }
 
-/* ── SECTION 6: FINAL CTA SLIDE ────────────────────────────── */
-.final-cta-box {
-  max-width: clamp(480px, 48vw, 680px);
+/* ── AI Brain Showcase Section ──────────────────────────────── */
+.hm-brain-showcase {
+  position: relative;
+  z-index: 2;
+  padding: 6rem 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.1) 0%, rgba(139, 92, 246, 0.06) 45%, transparent 75%);
+}
+
+.hm-showcase-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hm-showcase-center {
+  position: relative;
+  height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hm-showcase-head-card {
+  position: relative;
   width: 100%;
-  background: radial-gradient(circle at 30% 50%, rgba(56, 189, 248, 0.28) 0%, rgba(15, 23, 42, 0.88) 75%);
-  border: none;
-  border-radius: 32px;
-  padding: 3.2rem 2.8rem;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(24px);
-  text-align: left;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, rgba(6, 182, 212, 0.14), rgba(3, 7, 18, 0.92));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 42px rgba(6, 182, 212, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.final-cta-heading {
-  font-size: clamp(2rem, 3.8vw, 2.9rem);
-  font-weight: 900;
-  color: #ffffff;
-  margin: 0 0 1.2rem 0;
-  line-height: 1.15;
-  letter-spacing: -0.6px;
+.hm-showcase-head-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  display: block;
 }
 
-.final-cta-support {
-  font-size: 0.92rem;
-  color: #38bdf8;
+.hm-showcase-head-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 52%, rgba(3, 7, 18, 0.85) 100%);
+  pointer-events: none;
+}
+
+.hm-showcase-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hm-neural-pill {
+  padding: 1.2rem 1.3rem;
+  border-radius: 18px;
+  background: rgba(11, 18, 36, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  backdrop-filter: blur(16px);
+}
+
+.hm-neural-pill h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: 0.5px;
-  margin-top: 1.8rem;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* ─── Responsive Adjustments ────────────────────────────────── */
-@media (max-width: 992px) {
-  .medisafe-navbar {
-    padding: 0 1.5rem;
-  }
-
-  .medisafe-section {
-    padding: 85px 1.5rem 40px 1.5rem;
-    align-items: flex-start;
-  }
-
-  .hero-content-col,
-  .anatomical-quote-box,
-  .capabilities-header,
-  .capabilities-grid,
-  .final-cta-box {
-    max-width: 100%;
-  }
-
-  .medisafe-nav-menu {
-    display: none;
-  }
+.hm-neural-pill p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--hm-text-muted);
 }
 
-@media (max-width: 600px) {
-  .medisafe-navbar {
-    padding: 0 1rem;
-    height: 60px;
-  }
+/* ── Why HelthMediaCare + Mobile App Mockup ─────────────────── */
+.hm-why-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 3rem;
+}
 
-  .medisafe-brand-name {
-    font-size: 1.15rem;
-  }
+.hm-why-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
 
-  .medisafe-section {
-    padding: 75px 1rem 30px 1rem;
-  }
+.hm-why-card {
+  padding: 1.35rem 1.5rem;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid var(--hm-border);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
 
-  .hero-main-heading {
-    font-size: 2rem !important;
-    line-height: 1.2 !important;
-  }
+.hm-why-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(15, 23, 42, 0.82);
+}
 
-  .hero-description {
-    font-size: 0.95rem !important;
-  }
+.hm-why-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 
-  .hero-actions-row {
-    flex-direction: column;
-    gap: 0.75rem;
-    width: 100%;
-  }
+.hm-why-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
 
-  .btn-primary-action,
-  .btn-secondary-action {
-    width: 100%;
+.hm-why-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--hm-text-muted);
+}
+
+/* ── 3D Perspective Containers ──────────────────────────────── */
+.hm-tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hm-phone-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  perspective: 1100px;
+}
+
+.hm-phone-frame {
+  width: 100%;
+  max-width: 310px;
+  border-radius: 36px;
+  padding: 12px;
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.35), rgba(139, 92, 246, 0.25), rgba(15, 23, 42, 0.95));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 40px rgba(6, 182, 212, 0.18);
+  transform: rotateY(-9deg) rotateX(4deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.hm-phone-wrap:hover .hm-phone-frame {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-6px);
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.8), 0 0 55px rgba(6, 182, 212, 0.28);
+}
+
+.hm-showcase-head-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, rgba(6, 182, 212, 0.14), rgba(3, 7, 18, 0.92));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 42px rgba(6, 182, 212, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.hm-showcase-3d-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.hm-phone-screen {
+  background: linear-gradient(180deg, #070e23 0%, #030712 100%);
+  border-radius: 26px;
+  padding: 1.15rem 1rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hm-phone-notch {
+  width: 86px;
+  height: 16px;
+  margin: 0 auto 0.2rem;
+  border-radius: 999px;
+  background: #020617;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hm-phone-header {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hm-phone-greeting {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.2rem;
+}
+
+.hm-phone-sub {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.hm-phone-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.hm-phone-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 0.8rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.hm-phone-item:hover {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  transform: translateX(3px);
+}
+
+.hm-phone-item-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hm-phone-item-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #f8fafc;
+  display: block;
+}
+
+.hm-phone-item-desc {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  display: block;
+}
+
+.hm-phone-bar {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.hm-phone-bar span.active {
+  color: #38bdf8;
+}
+
+/* ── Final CTA Card ─────────────────────────────────────────── */
+.hm-cta-card {
+  position: relative;
+  padding: 4.5rem 2.5rem;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.42) 0%, rgba(15, 23, 42, 0.88) 50%, rgba(88, 28, 135, 0.42) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  backdrop-filter: blur(22px);
+  text-align: center;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.hm-cta-title {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+  color: #ffffff;
+}
+
+.hm-cta-desc {
+  max-width: 600px;
+  margin: 0 auto 2.25rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.hm-cta-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.hm-footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2.5rem 0;
+  color: var(--hm-text-muted);
+  font-size: 0.88rem;
+}
+
+.hm-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ── Responsive Breakpoints ─────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hm-hero-grid {
+    grid-template-columns: 1fr;
     text-align: center;
+  }
+  .hm-hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hm-hero-cta-row {
     justify-content: center;
   }
-
-  .capabilities-grid {
-    grid-template-columns: 1fr !important;
-    gap: 1rem !important;
+  .hm-hero-visual {
+    height: 420px;
   }
-
-  .final-cta-box {
-    padding: 2rem 1.4rem !important;
-    border-radius: 24px !important;
+  .hm-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .hm-why-layout {
+    grid-template-columns: 1fr;
+  }
+  .hm-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hm-timeline-line {
+    display: none;
+  }
+  .hm-showcase-wrap {
+    grid-template-columns: 1fr;
+  }
+  .hm-showcase-center {
+    height: auto;
+    padding: 1rem 0;
+  }
+}
 
-  .final-cta-heading {
-    font-size: 1.7rem !important;
+@media (max-width: 768px) {
+  .hm-nav-links,
+  .hm-nav-actions {
+    display: none;
+  }
+  .hm-mobile-toggle {
+    display: flex;
+  }
+  .hm-section {
+    padding: 4.5rem 0;
+  }
+  .hm-hero {
+    padding: 6.5rem 0 3.5rem;
+  }
+  .hm-hero-visual {
+    height: 320px;
+  }
+  .hm-brain-glow-ring {
+    width: 260px;
+    height: 260px;
+  }
+  .hm-float-icon {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.7rem;
+  }
+  .hm-float-1 { top: 4%; left: 0; }
+  .hm-float-2 { top: 6%; right: 0; }
+  .hm-float-3 { bottom: 6%; left: 0; }
+  .hm-float-4 { bottom: 4%; right: 0; }
+  .hm-features-grid,
+  .hm-timeline {
+    grid-template-columns: 1fr;
+  }
+  .hm-showcase-head-card {
+    max-width: 300px;
+  }
+  .hm-phone-frame {
+    transform: none;
+  }
+  .hm-instrument {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.66rem;
+  }
+  .hm-inst-3, .hm-inst-4, .hm-inst-5, .hm-inst-6 {
+    display: none;
+  }
+  .hm-holo-scan-panel {
+    grid-template-columns: 1fr;
+    padding: 1.4rem;
+    gap: 1.5rem;
+  }
+  .hm-scan-nodes {
+    grid-template-columns: 1fr;
+  }
+  .hm-timeline {
+    padding-left: 1.5rem;
+    border-left: 2px solid rgba(56, 189, 248, 0.35);
+  }
+  .hm-step-card {
+    text-align: left;
+  }
+  .hm-step-num {
+    margin: 0 0 1rem;
+  }
+  .hm-hero-stats {
+    gap: 0.75rem;
+  }
+  .hm-stat-val {
+    font-size: 1.35rem;
   }
 }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Sidebar from '../components/dashboard/Sidebar'
 import Header from '../components/dashboard/Header'
 import MedicineSearch from '../components/dashboard/MedicineSearch'
@@ -13,7 +14,8 @@ import NearbyHospitalsMap from '../components/dashboard/NearbyHospitalsMap'
 import '../styles/dashboard.css'
 
 export default function DashboardPage() {
-  const [activeTab, setActiveTab] = useState('dashboard')
+  const location = useLocation()
+  const [activeTab, setActiveTab] = useState(location.state?.initialTab || 'dashboard')
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
     try {
       return localStorage.getItem('pulsemed_sidebar_collapsed') === 'true'

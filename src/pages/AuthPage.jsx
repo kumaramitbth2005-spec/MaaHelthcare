@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { getApiUrl } from '../utils/apiConfig'
+import BrandLogoMark from '../components/BrandLogoMark'
 import '../styles/auth.css'
 
 // ─── EmailJS Browser-side OTP Sender ─────────────────────────────────────────
@@ -29,7 +30,7 @@ const sendEmailOtpDirectly = async (toEmail, otp) => {
           otp: otp,
           otp_code: otp,
           code: otp,
-          message: `Your MediSafe OTP verification code is: ${otp}. Valid for 5 minutes. Do not share this code.`
+          message: `Your HelthMediaCare OTP verification code is: ${otp}. Valid for 5 minutes. Do not share this code.`
         }
       })
     })
@@ -106,12 +107,8 @@ const strengthClass  = ['', 'weak', 'weak', 'medium', 'strong']
 function Logo() {
   return (
     <div className="auth-logo">
-      <div className="auth-logo-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-        </svg>
-      </div>
-      <span className="auth-logo-text">MEDISAFE</span>
+      <BrandLogoMark size={40} />
+      <span className="auth-logo-text">HELTHMEDIACARE</span>
     </div>
   )
 }
@@ -274,7 +271,8 @@ export default function AuthPage() {
   const navigate  = useNavigate()
   const location  = useLocation()
   const { login } = useAuth()
-  const from      = location.state?.from?.pathname || '/dashboard'
+  const from       = location.state?.from?.pathname || '/dashboard'
+  const initialTab = location.state?.initialTab
 
   const [mode, setMode] = useState('login')
 
@@ -296,7 +294,8 @@ export default function AuthPage() {
   }
 
   // ── Phone / Email helpers ─────────────────────────────────
-  const isEmailInput = phone.includes('@')
+  const isEmailInput = phone.includes('@') || /[a-zA-Z]/.test(phone)
+  const showPhonePrefix = /^\d+$/.test(phone.trim())
   const fullPhone = isEmailInput ? phone.trim().toLowerCase() : (phone.startsWith('+') ? phone : `+91${phone}`)
 
   // ──────────────────────────────────────────────────────────
@@ -411,7 +410,10 @@ export default function AuthPage() {
         return setError(data.message)
       }
       login(data.token, data.user)
-      navigate(from, { replace: true })
+      navigate(from, {
+        replace: true,
+        state: initialTab ? { initialTab } : undefined
+      })
     } catch (err) {
       setError(err.message || 'Failed to sign in.')
     } finally {
@@ -425,7 +427,10 @@ export default function AuthPage() {
       const data = await api('/guest', {})
       if (data && data.success && data.token) {
         login(data.token, data.user)
-        navigate('/dashboard', { replace: true })
+        navigate('/dashboard', {
+          replace: true,
+          state: initialTab ? { initialTab } : undefined
+        })
         return
       }
     } catch {
@@ -436,12 +441,15 @@ export default function AuthPage() {
     // Safe client fallback if server cold start
     const fallbackUser = {
       _id: 'guest_user_id',
-      phone: 'guest@pulsemed.com',
+      phone: 'guest@medisafe.com',
       name: 'Guest User',
       isPhoneVerified: true
     }
     login(`guest_jwt_${Date.now()}`, fallbackUser)
-    navigate('/dashboard', { replace: true })
+    navigate('/dashboard', {
+      replace: true,
+      state: initialTab ? { initialTab } : undefined
+    })
   }
 
   // ──────────────────────────────────────────────────────────
@@ -559,7 +567,7 @@ export default function AuthPage() {
             </svg>
           </div>
           <h2 className="auth-title">Account Created!</h2>
-          <p className="auth-subtitle">Welcome to PulseMed. Your account is ready.</p>
+          <p className="auth-subtitle">Welcome to HelthMediaCare. Your account is ready.</p>
           <button id="auth-goto-dashboard-btn" className="auth-btn-primary" onClick={() => navigate(from, { replace: true })}>
             Go to Dashboard
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -604,7 +612,7 @@ export default function AuthPage() {
         {mode === 'login' && (
           <>
             <h2 className="auth-title">Welcome back</h2>
-            <p className="auth-subtitle">Sign in to your MediSafe account</p>
+            <p className="auth-subtitle">Sign in to your HelthMediaCare account</p>
 
             <Alert type="error"   message={error} />
             <Alert type="success" message={success} />
@@ -640,8 +648,8 @@ export default function AuthPage() {
               />
             </div>
 
-            <div style={{ textAlign: 'right', marginTop: '-0.5rem', marginBottom: '1rem' }}>
-              <button className="auth-link" id="auth-forgot-link" onClick={() => switchMode('forgot')}>
+            <div className="auth-forgot-row">
+              <button className="auth-link" id="auth-forgot-link" type="button" onClick={() => switchMode('forgot')}>
                 Forgot password?
               </button>
             </div>
@@ -720,10 +728,10 @@ export default function AuthPage() {
                         </svg>
                       )}
                     </span>
-                    {!isEmailInput && <span className="auth-phone-prefix">+91</span>}
+                    {showPhonePrefix && <span className="auth-phone-prefix">+91</span>}
                     <input
                       id="signup-phone"
-                      className={`auth-input${!isEmailInput ? ' has-prefix' : ''}`}
+                      className={`auth-input${showPhonePrefix ? ' has-prefix' : ''}`}
                       type="text"
                       placeholder="name@example.com or 98765 43210"
                       value={phone}
@@ -851,10 +859,10 @@ export default function AuthPage() {
                         </svg>
                       )}
                     </span>
-                    {!isEmailInput && <span className="auth-phone-prefix">+91</span>}
+                    {showPhonePrefix && <span className="auth-phone-prefix">+91</span>}
                     <input
                       id="reset-phone"
-                      className={`auth-input${!isEmailInput ? ' has-prefix' : ''}`}
+                      className={`auth-input${showPhonePrefix ? ' has-prefix' : ''}`}
                       type="text"
                       placeholder="name@example.com or 98765 43210"
                       value={phone}
